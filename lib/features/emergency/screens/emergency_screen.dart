@@ -21,7 +21,7 @@ class EmergencyScreen extends StatelessWidget {
           ],
         ),
         content: Text(
-          'In a production environment, this triggers an emergency telephone call to: $number\n\nAlways ensure local emergency numbers (112/911) are accessible without phone unlock.',
+          'In a production environment, this triggers an immediate emergency phone call to: $number\n\nAlways follow instructions provided by certified emergency medical personnel.',
           style: const TextStyle(height: 1.4),
         ),
         actions: [
@@ -90,36 +90,74 @@ class EmergencyScreen extends StatelessWidget {
           Row(
             children: [
               Expanded(
-                child: ElevatedButton.icon(
-                  onPressed: () => _showSimulatedCallDialog(context, 'Calling Emergency Services', '112 / 911'),
+                child: ElevatedButton(
+                  onPressed: () => _showSimulatedCallDialog(
+                    context,
+                    'Calling Emergency Services',
+                    '112 (National Emergency Helpline — India)',
+                  ),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppColors.emergencyRed,
                     foregroundColor: Colors.white,
-                    padding: const EdgeInsets.symmetric(vertical: 16),
+                    padding: const EdgeInsets.symmetric(vertical: 14),
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
                   ),
-                  icon: const Icon(Icons.emergency_rounded, size: 22),
-                  label: const Text('Call 112 / 911', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
+                  child: const Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Icon(Icons.emergency_rounded, size: 20),
+                          SizedBox(width: 6),
+                          Text('CALL 112', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
+                        ],
+                      ),
+                      SizedBox(height: 2),
+                      Text(
+                        'Emergency Assistance — India',
+                        style: TextStyle(fontSize: 10, fontWeight: FontWeight.w500, color: Colors.white70),
+                      ),
+                    ],
+                  ),
                 ),
               ),
               const SizedBox(width: 12),
               Expanded(
-                child: OutlinedButton.icon(
+                child: OutlinedButton(
                   onPressed: () {
                     _showSimulatedCallDialog(
                       context,
-                      'Calling ${patient.emergencyContactName}',
+                      'Calling ICE Contact: ${patient.emergencyContactName}',
                       patient.emergencyContactPhone,
                     );
                   },
                   style: OutlinedButton.styleFrom(
                     foregroundColor: AppColors.emergencyRed,
                     side: const BorderSide(color: AppColors.emergencyRed, width: 1.5),
-                    padding: const EdgeInsets.symmetric(vertical: 16),
+                    padding: const EdgeInsets.symmetric(vertical: 14),
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
                   ),
-                  icon: const Icon(Icons.phone_rounded, size: 20),
-                  label: const Text('ICE Contact', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Icon(Icons.phone_rounded, size: 18),
+                          SizedBox(width: 6),
+                          Text('ICE CONTACT', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800)),
+                        ],
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        patient.emergencyContactName,
+                        style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w500, color: Colors.grey),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ],
@@ -253,7 +291,7 @@ class EmergencyScreen extends StatelessWidget {
               borderRadius: BorderRadius.circular(12),
             ),
             child: const Text(
-              'All information in this Emergency ID is voluntarily provided by the user. Always follow certified emergency medical personnel instructions.',
+              'All information in this Emergency ID is voluntarily provided by the user. CareBridge organizes self-reported information and does not dispatch emergency services. In a medical crisis, immediately dial 112.',
               style: TextStyle(fontSize: 11, color: Colors.grey, height: 1.35),
             ),
           ),

@@ -9,10 +9,10 @@ class AppStrings {
       'This summary organizes information provided by you. It is not a medical diagnosis and does not replace consultation with a qualified healthcare professional.';
 
   static const String emergencySafetyNotice =
-      'If you believe you are experiencing a medical emergency, please call your local emergency number (such as 112 or 911) or proceed immediately to the nearest emergency department.';
+      'If you believe you are experiencing a medical emergency, seek immediate professional medical assistance or call 112 (National Emergency Helpline — India).';
 
   static const String generalMedicalDisclaimer =
-      'CareBridge is a personal health organization and communication companion. It does not diagnose diseases, prescribe medication, or provide clinical medical advice.';
+      'CareBridge organizes health information. It does not diagnose or replace a healthcare professional.';
 
   static const String vitalsManualNotice =
       'All vitals displayed are user-entered measurements for personal tracking and doctor consultation reference.';

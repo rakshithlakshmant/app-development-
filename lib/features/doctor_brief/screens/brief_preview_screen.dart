@@ -69,10 +69,24 @@ class BriefPreviewScreen extends StatelessWidget {
                 child: Icon(Icons.chat_bubble_outline_rounded, color: Color(0xFF16A34A)),
               ),
               title: const Text('Share via Messaging / WhatsApp'),
-              subtitle: const Text('Send formatted consultation text directly'),
+              subtitle: const Text('Formatted clinical text ready to send directly'),
               onTap: () {
                 Navigator.pop(ctx);
-                _copyToClipboard(context);
+                Clipboard.setData(ClipboardData(text: brief.toShareableText()));
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: const Row(
+                      children: [
+                        Icon(Icons.check_circle, color: Colors.white, size: 18),
+                        SizedBox(width: 8),
+                        Expanded(child: Text('Doctor Brief formatted & copied! Ready to paste into WhatsApp/SMS.')),
+                      ],
+                    ),
+                    backgroundColor: const Color(0xFF16A34A),
+                    behavior: SnackBarBehavior.floating,
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                  ),
+                );
               },
             ),
             ListTile(
@@ -81,10 +95,24 @@ class BriefPreviewScreen extends StatelessWidget {
                 child: Icon(Icons.email_outlined, color: AppColors.secondary),
               ),
               title: const Text('Email to Clinic / Hospital Desk'),
-              subtitle: const Text('Attach consultation summary to intake email'),
+              subtitle: const Text('Attach consultation summary to clinic email'),
               onTap: () {
                 Navigator.pop(ctx);
-                _copyToClipboard(context);
+                Clipboard.setData(ClipboardData(text: brief.toShareableText()));
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: const Row(
+                      children: [
+                        Icon(Icons.email_outlined, color: Colors.white, size: 18),
+                        SizedBox(width: 8),
+                        Expanded(child: Text('Doctor Brief copied! Ready to paste into your email draft.')),
+                      ],
+                    ),
+                    backgroundColor: AppColors.secondary,
+                    behavior: SnackBarBehavior.floating,
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                  ),
+                );
               },
             ),
             ListTile(

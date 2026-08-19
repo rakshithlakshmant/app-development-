@@ -68,7 +68,7 @@ graph TD
 
 ### 3. 🚨 Emergency Medical ID & SOS Mode
 - High-contrast emergency red styling.
-- 1-Tap speed dialer for **112 / 911** and **ICE Emergency Contacts**.
+- 1-Tap speed dialer for **CALL 112** (Emergency Assistance — India) and **ICE Emergency Contacts**.
 - Prominently displays Blood Group (`O+`), known allergies (`Penicillin`), chronic conditions, and active medications.
 
 ### 4. 👨‍👩‍👧 Caregiver & Family Snapshot
@@ -91,7 +91,7 @@ CareBridge strictly upholds medical ethics and non-diagnostic safety standards:
 > **Safety Core Principles**:
 > 1. **Zero Medical Diagnoses**: CareBridge never attempts to diagnose illnesses, predict disease certainty, or formulate treatment recommendations.
 > 2. **Clear Labeling**: All data is explicitly labeled as **user-provided / self-reported**.
-> 3. **Emergency Redirection**: For severe symptoms (8+/10 severity or high-risk keywords), immediate high-contrast emergency dialer (112/911/ICE Contact) prompts are displayed.
+> 3. **Emergency Redirection**: For severe symptoms (8+/10 severity or high-risk keywords), immediate high-contrast emergency dialer (CALL 112 / ICE Contact) prompts are displayed.
 > 4. **100% Offline & Private**: Zero external cloud dependency or third-party data tracking. All health data is persisted locally on-device.
 
 ---

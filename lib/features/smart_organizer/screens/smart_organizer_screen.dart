@@ -115,7 +115,7 @@ class _SmartHealthOrganizerScreenState extends State<SmartHealthOrganizerScreen>
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'AI Text-to-Structure Organizer',
+                        'AI-Assisted Information Organizer',
                         style: AppTypography.titleSmall.copyWith(
                           fontWeight: FontWeight.w700,
                           color: isDark ? Colors.white : AppColors.textPrimaryLight,
@@ -123,7 +123,7 @@ class _SmartHealthOrganizerScreenState extends State<SmartHealthOrganizerScreen>
                       ),
                       const SizedBox(height: 2),
                       Text(
-                        'Convert your raw thoughts, symptom descriptions, and notes into structured health records offline.',
+                        'Organize freeform notes into structured health records offline for doctor consultations. Does not diagnose or prescribe.',
                         style: AppTypography.bodySmall.copyWith(
                           color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight,
                           fontSize: 11.5,

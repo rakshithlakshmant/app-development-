@@ -33,11 +33,11 @@ class DemoModeBanner extends StatelessWidget {
               borderRadius: BorderRadius.circular(6),
             ),
             child: const Text(
-              'DEMO MODE',
+              'DEMO PATIENT',
               style: TextStyle(
                 color: Colors.white,
                 fontWeight: FontWeight.w700,
-                fontSize: 10,
+                fontSize: 9.5,
                 letterSpacing: 0.5,
               ),
             ),
@@ -45,10 +45,11 @@ class DemoModeBanner extends StatelessWidget {
           const SizedBox(width: 10),
           Expanded(
             child: Text(
-              'Active: ${active.name} (${active.relationship})',
+              'Patient: ${active.name} (${active.relationship}) • Fictional Demo',
               style: AppTypography.labelMedium.copyWith(
                 color: isDark ? AppColors.textPrimaryDark : const Color(0xFF166534),
                 fontWeight: FontWeight.w600,
+                fontSize: 11.5,
               ),
               overflow: TextOverflow.ellipsis,
             ),

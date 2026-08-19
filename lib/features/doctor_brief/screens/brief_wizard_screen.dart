@@ -52,7 +52,7 @@ class _BriefWizardScreenState extends State<BriefWizardScreen> {
     super.dispose();
   }
 
-  void _generateAndNavigate() {
+  void _generateAndNavigate() async {
     final selectedSymptoms = widget.repository.symptoms
         .where((s) => _selectedSymptomIds.contains(s.id))
         .toList();
@@ -62,6 +62,43 @@ class _BriefWizardScreenState extends State<BriefWizardScreen> {
     final selectedMeds = widget.repository.medications
         .where((m) => _selectedMedIds.contains(m.id))
         .toList();
+
+    // Show quick compilation feedback
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (ctx) => AlertDialog(
+        content: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 12.0),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const SizedBox(
+                width: 40,
+                height: 40,
+                child: CircularProgressIndicator(
+                  strokeWidth: 3,
+                  valueColor: AlwaysStoppedAnimation<Color>(AppColors.primary),
+                ),
+              ),
+              const SizedBox(height: 18),
+              const Text(
+                'Compiling Doctor Brief...',
+                style: TextStyle(fontWeight: FontWeight.w700, fontSize: 16),
+              ),
+              const SizedBox(height: 6),
+              Text(
+                'Synthesizing ${selectedSymptoms.length} symptoms, ${selectedVitals.length} vitals, and ${selectedMeds.length} medications.',
+                textAlign: TextAlign.center,
+                style: const TextStyle(fontSize: 12, color: Colors.grey),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+
+    await Future.delayed(const Duration(milliseconds: 600));
 
     final brief = widget.repository.createDoctorBrief(
       mainConcern: _concernController.text.trim().isNotEmpty
@@ -74,14 +111,17 @@ class _BriefWizardScreenState extends State<BriefWizardScreen> {
       additionalNotes: _notesController.text.trim(),
     );
 
-    Navigator.of(context).pushReplacement(
-      MaterialPageRoute(
-        builder: (_) => BriefPreviewScreen(
-          brief: brief,
-          repository: widget.repository,
+    if (mounted) {
+      Navigator.of(context).pop(); // Close compilation dialog
+      Navigator.of(context).pushReplacement(
+        MaterialPageRoute(
+          builder: (_) => BriefPreviewScreen(
+            brief: brief,
+            repository: widget.repository,
+          ),
         ),
-      ),
-    );
+      );
+    }
   }
 
   @override

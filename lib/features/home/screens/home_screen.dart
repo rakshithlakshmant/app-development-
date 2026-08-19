@@ -245,7 +245,7 @@ class HomeScreen extends StatelessWidget {
                                 borderRadius: BorderRadius.circular(6),
                               ),
                               child: const Text(
-                                'KEY DIFFERENTIATOR',
+                                'KEY INNOVATION',
                                 style: TextStyle(
                                   color: Colors.white,
                                   fontWeight: FontWeight.w800,
